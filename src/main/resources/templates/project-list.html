@@ -1,0 +1,117 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Danh sách dự án</title>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
+          integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+</head>
+<body>
+<div class="container mt-4">
+
+    <h2 class="text-center mb-3">Quản lý dự án</h2>
+
+    <div class="d-flex justify-content-between mb-3">
+        <form class="d-flex" method="get">
+            <input class="form-control me-2 mr-2" type="text" name="keyword" placeholder="Tìm kiếm..." th:value="${keyword}">
+            <button class="btn btn-primary">Search</button>
+        </form>
+
+        <a th:href="@{/projects/create}" class="btn btn-success">
+            + Thêm dự án
+        </a>
+    </div>
+
+    <table class="table table-bordered table-hover">
+        <thead class="table-dark">
+        <tr>
+            <th>STT</th>
+            <th>
+                <a class="text-white text-decoration-none"
+                   th:href="@{/projects(sortBy='projectName', sortDir=${sortDir=='asc'?'desc':'asc'})}">
+                    Tên dự án
+                </a>
+            </th>
+            <th>Khách hàng</th>
+            <th>
+                <a class="text-white text-decoration-none"
+                   th:href="@{/projects(sortBy='startDate', sortDir=${sortDir=='asc'?'desc':'asc'})}">
+                    Ngày bắt đầu
+                </a>
+            </th>
+            <th>Ngày kết thúc</th>
+            <th>
+                <a class="text-white text-decoration-none"
+                   th:href="@{/projects(sortBy='budget', sortDir=${sortDir=='asc'?'desc':'asc'})}">
+                    Ngân sách
+                </a>
+            </th>
+            <th>Trạng thái</th>
+            <th>Hành động</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:if="${projects.totalElements == 0}">
+            <td colspan="8" class="text-center text-danger">
+                Chưa có dự án nào được tạo
+            </td>
+        </tr>
+
+        <tr th:each="p, i : ${projects}">
+            <td th:text="${i.index + 1}"></td>
+            <td th:text="${p.projectName}"></td>
+            <td th:text="${p.client}"></td>
+            <td th:text="${p.startDate}"></td>
+            <td th:text="${p.endDate}"></td>
+            <td th:text="${#numbers.formatDecimal(p.budget, 0, 'COMMA', 0, 'POINT')}"></td>
+            <td th:text="${p.status}"></td>
+            <td>
+                <a th:href="@{/projects/edit/{id}(id=${p.id})}"
+                   class="btn btn-warning btn-sm">Sửa</a>
+
+                <a th:href="@{/projects/delete/{id}(id=${p.id})}"
+                   class="btn btn-danger btn-sm"
+                   onclick="return confirm('Bạn có chắc muốn xóa?')">
+                    Xóa
+                </a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <div class="d-flex justify-content-between text-center">
+        <div>
+            Trang <span th:text="${projects.number + 1}"></span> /
+            <span th:text="${projects.totalPages}"></span>
+        </div>
+
+        <div>
+            <a th:if="${projects.hasPrevious()}"
+               th:href="@{/projects(page=${projects.number - 1})}"
+               class="btn btn-outline-primary btn-sm">Previous</a>
+
+            <a th:if="${projects.hasNext()}"
+               th:href="@{/projects(page=${projects.number + 1})}"
+               class="btn btn-outline-primary btn-sm">Next</a>
+        </div>
+    </div>
+
+</div>
+<!-- Optional JavaScript -->
+<!-- jQuery first, then Popper.js, then Bootstrap JS -->
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
+        integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
+        crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"
+        integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1"
+        crossorigin="anonymous"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"
+        integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM"
+        crossorigin="anonymous"></script>
+</body>
+</html>
